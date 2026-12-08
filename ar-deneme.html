@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuba Cafe · AR ölçü denemesi</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  body { margin:0; font-family:system-ui, sans-serif; background:#f7f4ef; color:#2a2622; }
+  p { padding:14px 18px; line-height:1.45; font-size:15px; }
+  model-viewer { width:100%; height:70vh; background:#efe9df; }
+  .ar { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); padding:12px 18px; border-radius:999px; border:none; background:#2a2622; color:#fff; font-size:15px; }
+</style>
+</head>
+<body>
+<p><b>İç deneme sayfası, müşteriye gösterilmez.</b> Bu bir yemek değil: 28 cm çaplı düz bir ölçü tabağı. «Masamda gör»e basıp telefonu masaya tut. Tabak gerçek boyuyla, yani 28 cm gelmeli. Cetvelle kontrol et.</p>
+<model-viewer src="modeller/olcu-tabagi-28cm.glb" alt="28 cm ölçü tabağı" camera-controls auto-rotate shadow-intensity="1"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor">
+  <button slot="ar-button" class="ar">Masamda gör</button>
+</model-viewer>
+</body>
+</html>
