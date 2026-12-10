@@ -118,21 +118,51 @@ const bFoto = document.getElementById("b-foto"), b3d = document.getElementById("
 let secili = null;
 function fotoGoster() {
   bFoto.classList.add("aktif"); b3d.classList.remove("aktif");
+  mvParkEt();
   gorsel.innerHTML = `<button class="kapat" aria-label="Kapat">×</button><img src="${secili.foto}" alt="${secili.ad}">`;
   gorsel.querySelector(".kapat").onclick = kapat;
 }
 // model-viewer'ı görünür alanda kurar (gizliyken AR başlatılamaz). ar-scale="fixed": gerçek ölçü, büyütme yok.
-function mvKur() {
-  gorsel.innerHTML = `<button class="kapat" aria-label="Kapat">×</button>
-    <model-viewer alt="${secili.ad} 3D" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1"
+// Android'de aynı ürünün model-viewer'ı bir kez kurulur ve yeniden kullanılır; ürün açılırken ekran dışında önceden hazırlanır.
+// iPhone/iPad yolu eskisi gibi: her tıklamada yeniden kurulur.
+const iosGibi = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const mvHazir = { urun: null, mv: null };
+const mvPark = document.createElement("div");
+mvPark.setAttribute("aria-hidden", "true");
+mvPark.style.cssText = "position:fixed;left:-9999px;top:0;width:320px;height:320px;pointer-events:none;overflow:hidden";
+document.body.appendChild(mvPark);
+function mvOlustur() {
+  const k = document.createElement("div");
+  k.innerHTML = `<model-viewer alt="${secili.ad} 3D" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1"
       ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor">
       <button slot="ar-button" hidden></button>
     </model-viewer>`;
-  gorsel.querySelector(".kapat").onclick = kapat;
-  const mv = gorsel.querySelector("model-viewer");
+  const mv = k.firstElementChild;
   mv.src = secili.model;
   if (secili.ios) mv.setAttribute("ios-src", secili.ios);
   return mv;
+}
+function mvParkEt() { if (mvHazir.mv && mvHazir.mv.parentNode === gorsel) mvPark.appendChild(mvHazir.mv); }
+function mvHazirla() {
+  if (iosGibi || !secili?.model) return;
+  if (mvHazir.urun === secili && mvHazir.mv) return;
+  if (mvHazir.mv) mvHazir.mv.remove();
+  const mv = mvOlustur();
+  mv.setAttribute("loading", "eager");
+  mvPark.appendChild(mv);
+  mvHazir.urun = secili; mvHazir.mv = mv;
+}
+function mvKur() {
+  gorsel.innerHTML = `<button class="kapat" aria-label="Kapat">×</button>`;
+  gorsel.querySelector(".kapat").onclick = kapat;
+  if (iosGibi) {
+    const mv = mvOlustur();
+    gorsel.appendChild(mv);
+    return mv;
+  }
+  mvHazirla();
+  gorsel.appendChild(mvHazir.mv);
+  return mvHazir.mv;
 }
 function ucBoyutGoster() {
   if (!secili.model) return;
@@ -140,12 +170,22 @@ function ucBoyutGoster() {
   mvKur();
 }
 const dokunmatik = matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+// Android'de model-viewer AR kipini asenkron belirler (canActivateAR başta false olabilir); not yalnız karar kesinleşince çıkar.
+const androidGibi = /Android/i.test(navigator.userAgent);
+async function desteyiBekle(mv) {
+  for (let i = 0; i < 50 && !mv.canActivateAR && mv.parentNode === gorsel; i++) await new Promise(r => setTimeout(r, 50));
+}
 async function masamdaGor() {
   if (!secili?.model) return;
+  const urun = secili;
   b3d.classList.add("aktif"); bFoto.classList.remove("aktif");
   const mv = mvKur();
-  await customElements.whenDefined("model-viewer");
-  await mv.updateComplete;
+  if (!mv.canActivateAR) {
+    await customElements.whenDefined("model-viewer");
+    await mv.updateComplete;
+    if (androidGibi && !mv.canActivateAR) await desteyiBekle(mv);
+  }
+  if (secili !== urun || mv.parentNode !== gorsel) return;
   if (mv.canActivateAR) mv.activateAR();
   else not.textContent = dokunmatik
     ? "Bu telefonda «Masamda gör» açılamadı. Android'de Chrome, iPhone'da Safari ile dene."
@@ -162,9 +202,10 @@ function ac(u) {
   if (!olcuNot.hidden) olcuNot.textContent = `Ölçü henüz doğrulanmadı (örnek: ${u.boyut_cm} cm).`;
   not.textContent = u.model ? "«Masamda gör»e bas, telefonu masaya tut: yemek gerçek boyuyla masanın üstüne gelir." : "Bu ürünün 3D görüntüsü çekimden sonra eklenecek.";
   fotoGoster();
+  if (u.model) mvHazirla();
   perde.classList.add("acik"); sayfa.classList.add("acik");
 }
-function kapat() { perde.classList.remove("acik"); sayfa.classList.remove("acik"); setTimeout(() => gorsel.innerHTML = "", 300); }
+function kapat() { perde.classList.remove("acik"); sayfa.classList.remove("acik"); setTimeout(() => { mvParkEt(); gorsel.innerHTML = ""; }, 300); }
 bFoto.onclick = fotoGoster; b3d.onclick = ucBoyutGoster; bAr.onclick = masamdaGor; perde.onclick = kapat;
 document.addEventListener("keydown", e => { if (e.key === "Escape") kapat(); });
 </script>
