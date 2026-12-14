@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Yuba Cafe doğum günü planlayıcısı: kişi sayısı, tema, süsler ve pastayı seç, talep taslağını paylaş. Konsept tanıtım.">
+<meta name="theme-color" content="#0f0c18">
+<meta name="color-scheme" content="dark">
+<title>Doğum günü planla · Yuba Cafe</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f0c18%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial Black,Arial%22 font-weight=%22900%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%23e9c27a%22%3EY%3C/text%3E%3C/svg%3E">
+<style>
+/* Renkler, yazı tipleri, düğme ve rozet biçimi karsilama/css/site.css ile aynı. */
+:root {
+  --zemin: #0f0c18;
+  --zemin-koyu: #0b0812;
+  --kart: rgba(14, 15, 19, .86);
+  --kart-cizgi: rgba(255, 255, 255, .14);
+  --yazi: #f6f3ee;
+  --soluk: #b8b0a6;
+  --sari: #eaba7a;
+  --sari-basili: #cc9b5c;
+  --altin: #e9c27a;
+  --koyu-yazi: #1a1408;
+  --amber: #b8863b;
+  --ornek-zemin: #f3e3c3;
+  --ornek-yazi: #6b4a12;
+  --baslik-font: "Bahnschrift", "Avenir Next Condensed", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --govde-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --kenar: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--zemin-koyu); }
+body {
+  font-family: var(--govde-font); color: var(--yazi); line-height: 1.5;
+  background: radial-gradient(120% 60% at 50% 0%, #17121f 0%, var(--zemin) 55%, var(--zemin-koyu) 100%) fixed;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 10px; }
+.gizli { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* Üst şerit */
+.ust {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top)) var(--kenar) 12px; max-width: 1200px; margin: 0 auto;
+}
+.geri {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px;
+  border-radius: 999px; border: 1px solid var(--kart-cizgi); background: var(--kart);
+  text-decoration: none; font: 600 14px/1 var(--govde-font);
+}
+.geri svg { width: 18px; height: 18px; color: var(--altin); }
+.isaret { font-family: "Arial Black", var(--baslik-font); font-weight: 900; font-size: 13px; letter-spacing: .16em; color: #fff; white-space: nowrap; }
+.isaret span { color: var(--altin); }
+.rozet {
+  font-weight: 600; font-size: 13px; line-height: 1; color: #fff; background: rgba(0, 0, 0, .43);
+  border: 1.5px solid rgba(255, 255, 255, .63); border-radius: 999px; padding: 7px 12px; white-space: nowrap;
+}
+
+.giris { max-width: 1200px; margin: 0 auto; padding: 6px var(--kenar) 14px; }
+.ust-yazi { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--altin); }
+.ust-yazi::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: var(--sari); }
+h1 {
+  font-family: var(--baslik-font); font-stretch: 87.5%; font-weight: 600; color: #fff;
+  font-size: clamp(36px, 11vw, 60px); line-height: 1; margin: 10px 0 8px; text-wrap: balance;
+}
+.giris p { color: var(--soluk); font-size: 16px; max-width: 40ch; }
+
+/* Yerleşim */
+.duzen { max-width: 1200px; margin: 0 auto; display: grid; gap: 0; }
+.onizleme-kap {
+  position: sticky; top: 0; z-index: 5; padding: 8px var(--kenar) 10px;
+  background: linear-gradient(var(--zemin-koyu) 85%, rgba(11, 8, 18, 0));
+}
+.sahne-kutu {
+  position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--kart-cizgi);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .9); max-width: 620px; margin: 0 auto;
+}
+.sahne-kutu svg { display: block; width: 100%; height: auto; max-height: 34vh; }
+.sahne-etiket {
+  position: absolute; left: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 20px);
+}
+.sahne-etiket span {
+  font: 600 12px/1 var(--govde-font); color: #fff; background: rgba(11, 8, 18, .72);
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; padding: 6px 10px; white-space: nowrap;
+}
+.temsili { position: absolute; right: 10px; top: 10px; }
+.ornek {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 3px 7px; border-radius: 5px;
+  line-height: 1.2; background: var(--ornek-zemin); color: var(--ornek-yazi); border: 1px solid var(--amber); white-space: nowrap;
+}
+
+form { padding: 6px var(--kenar) 0; display: grid; gap: 16px; min-width: 0; }
+.adim { background: var(--kart); border: 1px solid var(--kart-cizgi); border-radius: 20px; padding: 18px 16px 20px; min-width: 0; }
+.adim h2 {
+  display: flex; align-items: center; gap: 10px; font-family: var(--baslik-font); font-stretch: 87.5%;
+  font-weight: 600; font-size: 24px; line-height: 1.1; color: #fff; margin-bottom: 14px;
+}
+.no {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sari); color: var(--koyu-yazi); font: 800 14px/1 var(--govde-font);
+}
+.alan { border: 0; min-width: 0; }
+.alan + .alan { margin-top: 18px; }
+.alan > legend, .etiket { display: block; font-size: 14px; font-weight: 600; color: var(--soluk); margin-bottom: 8px; }
+.ipucu { font-size: 13px; color: var(--soluk); margin-top: 8px; }
+
+/* Seçim çipleri */
+.cipler { display: flex; flex-wrap: wrap; gap: 8px; }
+.secim { position: relative; display: inline-flex; cursor: pointer; }
+.secim input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.secim > span {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--kart-cizgi); background: rgba(255, 255, 255, .04); font: 600 15px/1.1 var(--govde-font);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.secim input:checked + span { background: var(--sari); border-color: var(--sari); color: var(--koyu-yazi); }
+.secim input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+.secim input[type="checkbox"] + span::before {
+  content: ""; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid currentColor; opacity: .7; flex: none;
+}
+.secim input[type="checkbox"]:checked + span::before {
+  opacity: 1; background: var(--koyu-yazi);
+  -webkit-mask: none; box-shadow: inset 0 0 0 3px var(--sari);
+}
+.renkler { display: inline-flex; }
+.renkler i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(0, 0, 0, .35); margin-left: -4px; }
+.renkler i:first-child { margin-left: 0; }
+
+/* Sayaç */
+.sayac { display: flex; align-items: center; gap: 14px; }
+.sayac button {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--kart-cizgi); background: rgba(255, 255, 255, .06);
+  color: var(--yazi); font: 600 24px/1 var(--govde-font); cursor: pointer;
+}
+.sayac button:active { background: rgba(255, 255, 255, .14); }
+.sayac output { min-width: 3ch; text-align: center; font: 700 30px/1 var(--baslik-font); color: #fff; }
+.sayac .birim { color: var(--soluk); font-size: 15px; }
+
+input[type="text"], input[type="date"], textarea {
+  width: 100%; min-width: 0; max-width: 100%; display: block; font: 16px/1.4 var(--govde-font); color: var(--yazi);
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--kart-cizgi); border-radius: 14px; padding: 12px 14px;
+  -webkit-appearance: none; appearance: none; min-height: 48px;
+}
+input[type="date"] { color-scheme: dark; }
+textarea { resize: vertical; min-height: 88px; }
+input::placeholder, textarea::placeholder { color: #8a837a; }
+.ek-alan { margin-top: 10px; transition: opacity .25s ease; }
+.ek-alan[hidden] { display: none; }
+
+/* Özet */
+.ozet h2 { margin-bottom: 10px; }
+.ozet-metin {
+  white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.55 var(--govde-font); color: var(--yazi);
+  background: rgba(0, 0, 0, .28); border: 1px dashed rgba(234, 186, 122, .45); border-radius: 14px; padding: 14px;
+}
+.dugmeler { display: grid; gap: 10px; margin-top: 16px; }
+.ana-dugme, .ikinci-dugme {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; width: 100%;
+  border-radius: 999px; font: 700 17px/1 var(--govde-font); text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.ana-dugme { background: var(--sari); color: var(--koyu-yazi); border: 0; box-shadow: 0 14px 34px -12px rgba(234, 186, 122, .55); }
+.ana-dugme:hover { background: #f0c58b; }
+.ana-dugme:active { background: var(--sari-basili); transform: translateY(1px); }
+.ikinci-dugme { background: transparent; color: var(--yazi); border: 1.5px solid rgba(255, 255, 255, .45); }
+.ikinci-dugme:active { transform: translateY(1px); background: rgba(255, 255, 255, .06); }
+.ana-dugme svg, .ikinci-dugme svg { width: 20px; height: 20px; flex: none; }
+.bildirim { min-height: 22px; margin-top: 10px; font-size: 14px; color: var(--altin); text-align: center; }
+
+.son {
+  max-width: 1200px; margin: 24px auto 0; padding: 24px var(--kenar) calc(32px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, .08); display: grid; gap: 8px; justify-items: center; text-align: center;
+  font-size: 14px; color: var(--soluk);
+}
+.son .isaret { font-size: 12px; }
+
+/* Sahne: renkler temadan gelir, değişim yumuşak */
+.sahne * { transition: fill .45s ease, stroke .45s ease, opacity .4s ease; }
+.sahne .kat { transition: opacity .4s ease, transform .4s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+.sahne .kat.yok { opacity: 0; transform: translateY(6px) scale(.94); }
+.sahne .balon { transition: opacity .4s ease, transform .4s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+.sahne .balon.yok { opacity: 0; transform: translateY(10px) scale(.85); }
+@media (prefers-reduced-motion: reduce) {
+  .sahne *, .sahne .kat, .sahne .balon { transition: none !important; }
+}
+
+@media (max-width: 359px) {
+  :root { --kenar: 14px; }
+  .isaret { display: none; }
+  .secim span { padding: 0 13px; font-size: 14px; }
+}
+@media (min-width: 900px) {
+  :root { --kenar: 40px; }
+  .duzen { grid-template-columns: 6fr 5fr; align-items: start; gap: 8px; }
+  .onizleme-kap { top: 16px; background: none; padding-top: 0; }
+  .sahne-kutu svg { max-height: none; }
+  form { padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <a class="geri" href="../karsilama/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    Karşılama
+  </a>
+  <span class="isaret" aria-hidden="true">YUBA <span>CAFE</span></span>
+  <span class="rozet">Taslak</span>
+</header>
+
+<section class="giris" aria-labelledby="baslik">
+  <p class="ust-yazi">Doğum günü</p>
+  <h1 id="baslik">Doğum gününü kendin tasarla</h1>
+  <p>Seçtikçe masanın nasıl görüneceğini izle. Sonunda talebinin özetini kafeyle paylaş.</p>
+</section>
+
+<div class="duzen">
+  <div class="onizleme-kap">
+    <div class="sahne-kutu">
+      <svg class="sahne" id="sahne" viewBox="0 0 400 260" role="img" aria-labelledby="sahne-ad">
+        <title id="sahne-ad">Seçimlere göre değişen doğum günü masası önizlemesi</title>
+        <rect width="400" height="260" style="fill:var(--duvar)"/>
+        <rect y="222" width="400" height="38" style="fill:var(--yer)"/>
+        <rect y="221" width="400" height="2" fill="rgba(0,0,0,.12)"/>
+
+        <!-- Fotoğraf köşesi -->
+        <g id="foto" class="kat yok">
+          <rect x="316" y="118" width="70" height="92" rx="6" fill="none" style="stroke:var(--vurgu)" stroke-width="3" stroke-dasharray="7 5"/>
+          <rect x="322" y="124" width="58" height="80" rx="4" style="fill:var(--vurgu)" opacity=".12"/>
+          <text x="351" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5" style="fill:var(--vurgu)">FOTO</text>
+          <path d="M332 210 L326 222 M370 210 L376 222" style="stroke:var(--vurgu)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Balonlar ve kemer JS ile eklenir -->
+        <g id="balonlar"></g>
+        <g id="kemer" class="kat yok"></g>
+
+        <!-- Pankart -->
+        <g id="pankart" class="kat yok">
+          <path d="M108 62 Q200 52 292 62" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/>
+          <rect x="112" y="58" width="176" height="32" rx="8" style="fill:var(--vurgu)"/>
+          <path d="M112 90 l10 0 -5 7 z M278 90 l10 0 -5 7 z" style="fill:var(--vurgu)" opacity=".8"/>
+          <text id="pankart-yazi" x="200" y="79" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="15" style="fill:var(--pankart-yazi)">İyi ki doğdun!</text>
+        </g>
+
+        <!-- Masa -->
+        <rect x="128" y="178" width="144" height="8" rx="3" style="fill:var(--ortu-koyu)"/>
+        <path d="M132 186 H268 L264 222 H136 Z" style="fill:var(--ortu)"/>
+        <g id="masa-susu" class="kat yok">
+          <path d="M134 188 q8 9 17 0 q8 9 17 0 q8 9 17 0 q8 9 17 0 q8 9 17 0 q8 9 17 0 q8 9 17 0 q8 9 17 0" fill="none" style="stroke:var(--vurgu)" stroke-width="2.5"/>
+          <g style="fill:var(--b1)"><circle cx="150" cy="204" r="2.2"/><circle cx="182" cy="212" r="2"/><circle cx="226" cy="206" r="2.2"/><circle cx="250" cy="213" r="2"/></g>
+          <g style="fill:var(--b2)"><circle cx="166" cy="208" r="2"/><circle cx="206" cy="214" r="2.2"/><circle cx="240" cy="200" r="2"/></g>
+          <rect x="143" y="164" width="9" height="14" rx="3" style="fill:var(--vurgu)"/>
+          <circle cx="144" cy="160" r="4.5" style="fill:var(--b0)"/><circle cx="151" cy="158" r="4.5" style="fill:var(--b1)"/><circle cx="148" cy="153" r="4" style="fill:var(--b2)"/>
+          <rect x="248" y="164" width="9" height="14" rx="3" style="fill:var(--vurgu)"/>
+          <circle cx="249" cy="160" r="4.5" style="fill:var(--b2)"/><circle cx="256" cy="158" r="4.5" style="fill:var(--b0)"/><circle cx="253" cy="153" r="4" style="fill:var(--b1)"/>
+        </g>
+
+        <!-- Pasta (kafeden) -->
+        <g id="pasta" class="kat">
+          <ellipse cx="200" cy="178" rx="34" ry="4" fill="rgba(255,255,255,.85)"/>
+          <rect x="174" y="148" width="52" height="30" rx="5" fill="#f8ecd8"/>
+          <path d="M174 154 q4 7 8 0 q4 7 8 0 q4 7 8 0 q4 7 8 0 q4 7 8 0 q4 7 8 0 q2 4 4 0 V152 a5 5 0 0 0 -5 -4 H179 a5 5 0 0 0 -5 4 Z" style="fill:var(--vurgu)"/>
+          <rect x="184" y="132" width="32" height="17" rx="4" fill="#fbf3e6"/>
+          <path d="M184 137 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 V136 a4 4 0 0 0 -4 -4 H188 a4 4 0 0 0 -4 4 Z" style="fill:var(--b1)"/>
+        </g>
+        <!-- Pasta (kendim getireceğim): kutu -->
+        <g id="kutu" class="kat yok">
+          <rect x="176" y="144" width="48" height="34" rx="3" fill="#fbf7f0" stroke="rgba(0,0,0,.15)"/>
+          <rect x="176" y="140" width="48" height="7" rx="2" fill="#efe6d8"/>
+          <rect x="197" y="140" width="6" height="38" style="fill:var(--vurgu)"/>
+          <path d="M200 140 q-10 -10 -12 -2 q2 4 12 2 q10 -10 12 -2 q-2 4 -12 2" style="fill:var(--vurgu)"/>
+        </g>
+        <!-- Mumlar -->
+        <g id="mum" class="kat yok">
+          <rect x="191" y="121" width="3" height="12" rx="1" fill="#fff"/><rect x="198.5" y="119" width="3" height="14" rx="1" fill="#fff"/><rect x="206" y="121" width="3" height="12" rx="1" fill="#fff"/>
+          <g fill="#ffb84d"><ellipse cx="192.5" cy="117" rx="2.2" ry="3.6"/><ellipse cx="200" cy="115" rx="2.2" ry="3.6"/><ellipse cx="207.5" cy="117" rx="2.2" ry="3.6"/></g>
+          <g fill="#fff3c4"><circle cx="192.5" cy="118" r="1"/><circle cx="200" cy="116" r="1"/><circle cx="207.5" cy="118" r="1"/></g>
+        </g>
+        <!-- Maytap: sabit yıldız ışıltısı, hareket yok -->
+        <g id="maytap" class="kat yok">
+          <path d="M217 133 L222 110" stroke="#9a9a9a" stroke-width="1.5"/>
+          <g stroke="#ffd166" stroke-width="1.4" stroke-linecap="round">
+            <path d="M222 108 l0 -9 M222 108 l7 -5 M222 108 l9 1 M222 108 l6 7 M222 108 l-7 -5 M222 108 l-8 2"/>
+          </g>
+          <g fill="#fff6d0"><circle cx="222" cy="98" r="1.3"/><circle cx="231" cy="102" r="1.1"/><circle cx="213" cy="101" r="1.1"/><circle cx="232" cy="110" r="1"/></g>
+        </g>
+
+        <!-- Gün ışığı tonu -->
+        <rect id="ton" width="400" height="260" fill="#ff9a3c" opacity="0" pointer-events="none"/>
+
+        <!-- Işık zinciri JS ile eklenir; tonun üstünde ki akşam parlasın -->
+        <g id="isik" class="kat yok"></g>
+      </svg>
+      <span class="temsili ornek">TEMSİLÎ</span>
+      <div class="sahne-etiket" aria-live="polite" id="sahne-etiket"></div>
+    </div>
+  </div>
+
+  <form id="plan" autocomplete="off" novalidate>
+    <!-- 1 -->
+    <section class="adim" aria-labelledby="a1">
+      <h2 id="a1"><span class="no">1</span>Kim, kaç kişi, ne zaman?</h2>
+      <div class="alan">
+        <span class="etiket" id="kisi-etiket">Kaç kişi?</span>
+        <div class="sayac" role="group" aria-labelledby="kisi-etiket">
+          <button type="button" data-adim="-1" aria-label="Bir kişi azalt">−</button>
+          <output id="kisi-sayi" aria-live="polite">10</output>
+          <button type="button" data-adim="1" aria-label="Bir kişi artır">+</button>
+          <span class="birim">kişi</span>
+        </div>
+        <input type="hidden" name="kisi" id="kisi" value="10">
+      </div>
+      <fieldset class="alan">
+        <legend>Kimin için?</legend>
+        <div class="cipler">
+          <label class="secim"><input type="radio" name="kimin" value="Çocuk" checked><span>Çocuk</span></label>
+          <label class="secim"><input type="radio" name="kimin" value="Genç"><span>Genç</span></label>
+          <label class="secim"><input type="radio" name="kimin" value="Yetişkin"><span>Yetişkin</span></label>
+        </div>
+      </fieldset>
+      <div class="alan">
+        <label class="etiket" for="gun">Tercih ettiğin gün</label>
+        <input type="date" id="gun" name="gun">
+      </div>
+      <fieldset class="alan">
+        <legend>Günün hangi saatleri?</legend>
+        <div class="cipler">
+          <label class="secim"><input type="radio" name="zaman" value="Öğlen"><span>Öğlen</span></label>
+          <label class="secim"><input type="radio" name="zaman" value="Akşamüstü" checked><span>Akşamüstü</span></label>
+          <label class="secim"><input type="radio" name="zaman" value="Akşam"><span>Akşam</span></label>
+        </div>
+        <p class="ipucu">Kesin saat kafeyle konuşularak belirlenir.</p>
+      </fieldset>
+    </section>
+
+    <!-- 2 -->
+    <section class="adim" aria-labelledby="a2">
+      <h2 id="a2"><span class="no">2</span>Tema ve renk</h2>
+      <fieldset class="alan">
+        <legend class="gizli">Renk paleti</legend>
+        <div class="cipler" id="temalar"></div>
+      </fieldset>
+    </section>
+
+    <!-- 3 -->
+    <section class="adim" aria-labelledby="a3">
+      <h2 id="a3"><span class="no">3</span>Süslemeler</h2>
+      <fieldset class="alan">
+        <legend>Balon</legend>
+        <div class="cipler">
+          <label class="secim"><input type="radio" name="balon" value="0"><span>Yok</span></label>
+          <label class="secim"><input type="radio" name="balon" value="1"><span>Az</span></label>
+          <label class="secim"><input type="radio" name="balon" value="2" checked><span>Orta</span></label>
+          <label class="secim"><input type="radio" name="balon" value="3"><span>Çok</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="alan">
+        <legend>Başka neler olsun?</legend>
+        <div class="cipler">
+          <label class="secim"><input type="checkbox" name="kemer"><span>Balon kemeri</span></label>
+          <label class="secim"><input type="checkbox" name="masa" checked><span>Masa süsü</span></label>
+          <label class="secim"><input type="checkbox" name="isik" checked><span>Işık zinciri</span></label>
+          <label class="secim"><input type="checkbox" name="pankart" id="pankart-sec" checked><span>Yazılı pankart</span></label>
+          <label class="secim"><input type="checkbox" name="foto"><span>Fotoğraf köşesi</span></label>
+          <label class="secim"><input type="checkbox" name="mum" checked><span>Mum</span></label>
+          <label class="secim"><input type="checkbox" name="maytap"><span>Maytap</span></label>
+        </div>
+        <div class="ek-alan" id="pankart-alan">
+          <label class="etiket" for="pankart-metin">Pankartta ne yazsın?</label>
+          <input type="text" id="pankart-metin" name="pankartMetin" maxlength="28" value="İyi ki doğdun!" placeholder="Ör. İyi ki doğdun Deniz!">
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- 4 -->
+    <section class="adim" aria-labelledby="a4">
+      <h2 id="a4"><span class="no">4</span>Pasta ve ikram</h2>
+      <fieldset class="alan">
+        <legend>Pasta</legend>
+        <div class="cipler">
+          <label class="secim"><input type="radio" name="pasta" value="kafe" checked><span>Kafeden olsun</span></label>
+          <label class="secim"><input type="radio" name="pasta" value="kendim"><span>Kendim getireceğim</span></label>
+        </div>
+        <div class="ek-alan" id="pasta-alan">
+          <label class="etiket" for="pasta-not">Pasta isteğin (isteğe bağlı)</label>
+          <input type="text" id="pasta-not" name="pastaNot" maxlength="80" placeholder="Ör. çikolatalı, meyveli, üstünde yazı">
+        </div>
+      </fieldset>
+      <fieldset class="alan">
+        <legend>İkram</legend>
+        <div class="cipler">
+          <label class="secim"><input type="radio" name="ikram" value="Yalnız pasta ve içecek" checked><span>Yalnız pasta ve içecek</span></label>
+          <label class="secim"><input type="radio" name="ikram" value="Hafif ikram"><span>Hafif ikram</span></label>
+          <label class="secim"><input type="radio" name="ikram" value="Bol ikram"><span>Bol ikram</span></label>
+        </div>
+        <p class="ipucu">İkramın içeriği kafeyle birlikte belirlenir.</p>
+      </fieldset>
+    </section>
+
+    <!-- 5 -->
+    <section class="adim" aria-labelledby="a5">
+      <h2 id="a5"><span class="no">5</span>Ekstralar</h2>
+      <div class="alan">
+        <label class="etiket" for="muzik">Müzik isteği</label>
+        <input type="text" id="muzik" name="muzik" maxlength="80" placeholder="Ör. sevdiği bir şarkı ya da tarz">
+      </div>
+      <fieldset class="alan">
+        <legend>Sürpriz</legend>
+        <div class="cipler">
+          <label class="secim"><input type="checkbox" name="surpriz"><span>Sürpriz giriş istiyorum</span></label>
+        </div>
+      </fieldset>
+      <div class="alan">
+        <label class="etiket" for="not">Eklemek istediğin bir not</label>
+        <textarea id="not" name="not" maxlength="400" placeholder="Ör. alerji, özel bir istek, süslemede bir fikir"></textarea>
+      </div>
+    </section>
+
+    <!-- Özet -->
+    <section class="adim ozet" aria-labelledby="a6">
+      <h2 id="a6"><span class="no">6</span>Talep özetin</h2>
+      <p class="ipucu" style="margin:0 0 12px">Bu bir talep taslağıdır; rezervasyon değildir. Ayrıntılar kafeyle konuşularak netleşir.</p>
+      <div class="ozet-metin" id="ozet" aria-live="polite"></div>
+      <div class="dugmeler">
+        <a class="ana-dugme" id="wp" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>
+          WhatsApp'ta paylaş
+        </a>
+        <button class="ikinci-dugme" type="button" id="kopyala">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          Özeti kopyala
+        </button>
+      </div>
+      <p class="bildirim" id="bildirim" role="status"></p>
+    </section>
+  </form>
+</div>
+
+<footer class="son">
+  <span class="isaret" aria-hidden="true">YUBA <span>CAFE</span></span>
+  <p>Konsept tanıtım. Önizleme temsilîdir; seçimler bir talep taslağı oluşturur.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var TEMALAR = [
+    { id: "pastel", ad: "Pastel", duvar: "#f3e8ef", yer: "#e2d3dc", ortu: "#cfe8df", ortuKoyu: "#b4d6ca", vurgu: "#e49ab8", yazi: "#ffffff", ip: "rgba(0,0,0,.25)", b: ["#f7c3d7", "#bfe0f4", "#f8e4a2", "#d6c9f2"] },
+    { id: "altin", ad: "Altın-siyah", duvar: "#1a1620", yer: "#121016", ortu: "#24202b", ortuKoyu: "#0f0d13", vurgu: "#e9c27a", yazi: "#1a1408", ip: "rgba(255,255,255,.3)", b: ["#e9c27a", "#2b2730", "#c99a4e", "#f3e6cc"] },
+    { id: "pembe", ad: "Pembe", duvar: "#fbe3ec", yer: "#f0c9d7", ortu: "#f6b3c8", ortuKoyu: "#e994b0", vurgu: "#d94f80", yazi: "#ffffff", ip: "rgba(0,0,0,.25)", b: ["#ff8fb1", "#ffc4d6", "#e2588a", "#ffffff"] },
+    { id: "mavi", ad: "Mavi", duvar: "#dceaf7", yer: "#c3d6ea", ortu: "#9cc3e6", ortuKoyu: "#7aa9d6", vurgu: "#2f6fb8", yazi: "#ffffff", ip: "rgba(0,0,0,.25)", b: ["#4f8fd6", "#a3cdf1", "#1f5fa8", "#ffffff"] },
+    { id: "renkli", ad: "Renkli", duvar: "#fff4e0", yer: "#f1dfbf", ortu: "#ffd66b", ortuKoyu: "#f2bd3a", vurgu: "#ef4f5a", yazi: "#ffffff", ip: "rgba(0,0,0,.25)", b: ["#ff5a5f", "#3ec1d3", "#7bd389", "#a26bd6"] },
+    { id: "sade", ad: "Sade", duvar: "#ece6dc", yer: "#dbd2c4", ortu: "#ffffff", ortuKoyu: "#e4ddd1", vurgu: "#8c7b62", yazi: "#ffffff", ip: "rgba(0,0,0,.25)", b: ["#d8cfc0", "#ffffff", "#b9ad98", "#efe8dc"] }
+  ];
+  var BALON_AD = ["Balon yok", "Az balon", "Orta miktarda balon", "Bol balon"];
+  var ZAMAN_TON = { "Öğlen": ["#fff6d8", 0], "Akşamüstü": ["#ff9a3c", .13], "Akşam": ["#121a3d", .34] };
+
+  var form = document.getElementById("plan");
+  var sahne = document.getElementById("sahne");
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Tema çiplerini kur
+  var temaKap = $("temalar");
+  TEMALAR.forEach(function (t, i) {
+    var l = document.createElement("label"); l.className = "secim";
+    var dots = t.b.slice(0, 3).map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("");
+    l.innerHTML = '<input type="radio" name="tema" value="' + t.id + '"' + (i === 0 ? " checked" : "") + '><span><span class="renkler" aria-hidden="true">' + dots + "</span>" + t.ad + "</span>";
+    temaKap.appendChild(l);
+  });
+
+  function el(ad, ozellik, ana) {
+    var e = document.createElementNS(NS, ad);
+    for (var k in ozellik) e.setAttribute(k, ozellik[k]);
+    if (ana) ana.appendChild(e);
+    return e;
+  }
+
+  // Balonlar: seviye (1 az, 2 orta, 3 çok) ile görünür
+  var BALONLAR = [
+    [52, 98, 1], [28, 126, 1], [366, 104, 1],
+    [76, 120, 2], [344, 128, 2], [390, 132, 2],
+    [40, 76, 3], [70, 70, 3], [352, 80, 3], [10, 100, 3], [96, 92, 3], [326, 96, 3]
+  ];
+  var balonKap = $("balonlar");
+  BALONLAR.forEach(function (b, i) {
+    var sol = b[0] < 200, ax = sol ? 60 : 346;
+    var g = el("g", { "class": "balon yok", "data-seviye": b[2] }, balonKap);
+    el("path", { d: "M" + b[0] + " " + (b[1] + 17) + " Q" + ((b[0] + ax) / 2 + (sol ? 6 : -6)) + " " + (b[1] + 60) + " " + ax + " 222", fill: "none", style: "stroke:var(--ip)", "stroke-width": "1" }, g);
+    el("ellipse", { cx: b[0], cy: b[1], rx: 13, ry: 16, style: "fill:var(--b" + (i % 4) + ")", stroke: "rgba(0,0,0,.12)", "stroke-width": ".8" }, g);
+    el("path", { d: "M" + (b[0] - 3) + " " + (b[1] + 18.5) + " l3 -3 l3 3 z", style: "fill:var(--b" + (i % 4) + ")" }, g);
+    el("ellipse", { cx: b[0] - 4.5, cy: b[1] - 6, rx: 3, ry: 4.5, fill: "#fff", opacity: ".35" }, g);
+  });
+  el("rect", { x: 54, y: 214, width: 12, height: 8, rx: 2, style: "fill:var(--vurgu)" }, balonKap);
+  el("rect", { x: 340, y: 214, width: 12, height: 8, rx: 2, style: "fill:var(--vurgu)" }, balonKap);
+
+  // Balon kemeri: masanın üstünde yarım halka
+  var kemer = $("kemer");
+  for (var k = 0; k <= 18; k++) {
+    var a = Math.PI - (Math.PI * k) / 18;
+    var x = 200 + 112 * Math.cos(a), y = 222 - 118 * Math.sin(a);
+    el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 11.5, style: "fill:var(--b" + (k % 4) + ")", stroke: "rgba(0,0,0,.1)", "stroke-width": ".8" }, kemer);
+    el("circle", { cx: (x - 3.5).toFixed(1), cy: (y - 4).toFixed(1), r: 2.6, fill: "#fff", opacity: ".35" }, kemer);
+  }
+
+  // Işık zinciri: iki sarkma
+  var isik = $("isik");
+  function q(p0, p1, p2, t) { return (1 - t) * (1 - t) * p0 + 2 * t * (1 - t) * p1 + t * t * p2; }
+  [[0, 16, 100, 52, 200, 20], [200, 20, 300, 52, 400, 16]].forEach(function (s) {
+    el("path", { d: "M" + s[0] + " " + s[1] + " Q" + s[2] + " " + s[3] + " " + s[4] + " " + s[5], fill: "none", stroke: "#5b5348", "stroke-width": "1.2" }, isik);
+    for (var i = 1; i < 8; i++) {
+      var t = i / 8, bx = q(s[0], s[2], s[4], t), by = q(s[1], s[3], s[5], t) + 4;
+      el("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: 8, fill: "#ffd98a", "class": "hale", opacity: ".25" }, isik);
+      el("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: 3.4, fill: "#ffe7ae" }, isik);
+    }
+  });
+
+  // Kişi sayacı
+  var kisi = $("kisi"), kisiSayi = $("kisi-sayi");
+  Array.prototype.forEach.call(document.querySelectorAll(".sayac button"), function (b) {
+    b.addEventListener("click", function () {
+      var n = Math.min(99, Math.max(1, (parseInt(kisi.value, 10) || 1) + parseInt(b.dataset.adim, 10)));
+      kisi.value = n; kisiSayi.textContent = n; guncelle(); kaydet();
+    });
+  });
+
+  // Tarih: bugünden önce seçilmesin
+  var bugun = new Date();
+  function iki(n) { return (n < 10 ? "0" : "") + n; }
+  $("gun").min = bugun.getFullYear() + "-" + iki(bugun.getMonth() + 1) + "-" + iki(bugun.getDate());
+
+  function oku() {
+    var s = {};
+    Array.prototype.forEach.call(form.elements, function (e) {
+      if (!e.name) return;
+      if (e.type === "radio") { if (e.checked) s[e.name] = e.value; }
+      else if (e.type === "checkbox") s[e.name] = e.checked;
+      else s[e.name] = e.value.trim();
+    });
+    s.kisi = parseInt(s.kisi, 10) || 1;
+    s.balon = parseInt(s.balon, 10) || 0;
+    return s;
+  }
+
+  function gunYazi(v) {
+    if (!v) return "";
+    var p = v.split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d)) return v;
+    try { return d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }); }
+    catch (e) { return v; }
+  }
+
+  function goster(id, var_) { $(id).classList.toggle("yok", !var_); }
+
+  function ciz(s) {
+    var t = TEMALAR.filter(function (x) { return x.id === s.tema; })[0] || TEMALAR[0];
+    var st = sahne.style;
+    st.setProperty("--duvar", t.duvar); st.setProperty("--yer", t.yer);
+    st.setProperty("--ortu", t.ortu); st.setProperty("--ortu-koyu", t.ortuKoyu);
+    st.setProperty("--vurgu", t.vurgu); st.setProperty("--pankart-yazi", t.yazi); st.setProperty("--ip", t.ip);
+    t.b.forEach(function (c, i) { st.setProperty("--b" + i, c); });
+
+    Array.prototype.forEach.call(balonKap.querySelectorAll(".balon"), function (g) {
+      g.classList.toggle("yok", +g.getAttribute("data-seviye") > s.balon);
+    });
+    goster("kemer", s.kemer); goster("masa-susu", s.masa); goster("isik", s.isik);
+    goster("pankart", s.pankart); goster("foto", s.foto);
+    var kafe = s.pasta !== "kendim";
+    goster("pasta", kafe); goster("kutu", !kafe);
+    goster("mum", s.mum && kafe); goster("maytap", s.maytap && kafe);
+
+    var yazi = s.pankartMetin || "İyi ki doğdun!";
+    var py = $("pankart-yazi"); py.textContent = yazi;
+    py.setAttribute("font-size", Math.max(9, Math.min(15, Math.floor(300 / Math.max(yazi.length, 1)))));
+
+    var ton = ZAMAN_TON[s.zaman] || ZAMAN_TON["Öğlen"];
+    var tr = $("ton"); tr.setAttribute("fill", ton[0]); tr.setAttribute("opacity", ton[1]);
+    Array.prototype.forEach.call(isik.querySelectorAll(".hale"), function (h) {
+      h.setAttribute("opacity", s.zaman === "Akşam" ? ".6" : s.zaman === "Akşamüstü" ? ".38" : ".22");
+    });
+
+    var et = [s.kisi + " kişi", s.kimin, s.zaman];
+    $("sahne-etiket").innerHTML = et.map(function (x) { return "<span>" + x + "</span>"; }).join("");
+
+    $("pankart-alan").hidden = !s.pankart;
+    $("pasta-alan").hidden = !kafe;
+  }
+
+  function ozetMetni(s) {
+    var t = TEMALAR.filter(function (x) { return x.id === s.tema; })[0] || TEMALAR[0];
+    var sus = [];
+    if (s.balon > 0) sus.push(BALON_AD[s.balon].toLowerCase());
+    if (s.kemer) sus.push("balon kemeri");
+    if (s.masa) sus.push("masa süsü");
+    if (s.isik) sus.push("ışık zinciri");
+    if (s.pankart) sus.push("yazılı pankart");
+    if (s.foto) sus.push("fotoğraf köşesi");
+    if (s.mum) sus.push("mum");
+    if (s.maytap) sus.push("maytap");
+    var L = ["Yuba Cafe · Doğum günü talep taslağı", ""];
+    L.push("Kişi sayısı: " + s.kisi + " (" + s.kimin.toLowerCase() + ")");
+    L.push("Tercih edilen gün: " + (gunYazi(s.gun) || "henüz seçilmedi"));
+    L.push("Zaman dilimi: " + s.zaman.toLowerCase());
+    L.push("Tema: " + t.ad);
+    L.push("Süsler: " + (sus.length ? sus.join(", ") : "süs istemiyorum"));
+    if (s.pankart) L.push("Pankart yazısı: «" + (s.pankartMetin || "İyi ki doğdun!") + "»");
+    L.push("Pasta: " + (s.pasta === "kendim" ? "kendim getireceğim" : "kafeden" + (s.pastaNot ? " (" + s.pastaNot + ")" : "")));
+    L.push("İkram: " + s.ikram.toLowerCase());
+    if (s.muzik) L.push("Müzik isteği: " + s.muzik);
+    if (s.surpriz) L.push("Sürpriz giriş: istiyorum");
+    if (s.not) L.push("Not: " + s.not);
+    L.push("", "Bu bir talep taslağıdır; tarih, saat ve ayrıntılar kafeyle konuşularak netleşir.");
+    return L.join("\n");
+  }
+
+  var sonMetin = "";
+  function guncelle() {
+    var s = oku();
+    ciz(s);
+    sonMetin = ozetMetni(s);
+    $("ozet").textContent = sonMetin;
+    $("wp").href = "https://wa.me/?text=" + encodeURIComponent(sonMetin);
+  }
+
+  // Seçimleri bu cihazda hatırla
+  var ANAHTAR = "yuba-dogum-gunu-taslak";
+  function kaydet() {
+    try { localStorage.setItem(ANAHTAR, JSON.stringify(oku())); } catch (e) {}
+  }
+  function yukle() {
+    var s; try { s = JSON.parse(localStorage.getItem(ANAHTAR) || "null"); } catch (e) { s = null; }
+    if (!s) return;
+    Array.prototype.forEach.call(form.elements, function (e) {
+      if (!e.name || !(e.name in s)) return;
+      if (e.type === "radio") e.checked = String(s[e.name]) === e.value;
+      else if (e.type === "checkbox") e.checked = !!s[e.name];
+      else e.value = s[e.name];
+    });
+    kisiSayi.textContent = kisi.value;
+  }
+
+  form.addEventListener("input", function () { guncelle(); kaydet(); });
+  form.addEventListener("change", function () { guncelle(); kaydet(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  var bildirim = $("bildirim"), zaman;
+  function bildir(m) { bildirim.textContent = m; clearTimeout(zaman); zaman = setTimeout(function () { bildirim.textContent = ""; }, 3000); }
+  $("kopyala").addEventListener("click", function () {
+    function eski() {
+      var ta = document.createElement("textarea"); ta.value = sonMetin; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      bildir(ok ? "Özet kopyalandı." : "Kopyalanamadı; özeti elle seçip kopyalayabilirsin.");
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(sonMetin).then(function () { bildir("Özet kopyalandı."); }, eski);
+    } else eski();
+  });
+
+  yukle();
+  guncelle();
+})();
+</script>
+</body>
+</html>
